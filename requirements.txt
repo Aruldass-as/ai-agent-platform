@@ -4,7 +4,7 @@ pydantic
 pytest
 httpx
 
-sqlalchemy
+sqlalchemy[asyncio]
 asyncpg
 psycopg2-binary
 redis
