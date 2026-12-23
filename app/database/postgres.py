@@ -1,8 +1,16 @@
+import os
+
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
-DATABASE_URL = "postgresql+asyncpg://aiuser:ai12345@localhost:5432/agentdb"
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql+asyncpg://aiuser:ai12345@localhost:5432/aiagentdb"
+)
 
-engine = create_async_engine(DATABASE_URL, echo=True)
+engine = create_async_engine(
+    DATABASE_URL,
+    echo=True
+)
 
 AsyncSessionLocal = async_sessionmaker(
     engine,
